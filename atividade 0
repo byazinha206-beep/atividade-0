@@ -1,0 +1,81 @@
+tarefas = []
+
+def adicionar_tarefa(tarefa):
+    tarefas.append(tarefa)
+
+def remover_tarefa(tarefa):
+    if tarefa in tarefas:
+        tarefas.remove(tarefa)
+    else:
+        print("Tarefa não encontrada!")
+
+def listar_tarefas():
+    print("\nLista de Tarefas:")
+    for i, t in enumerate(tarefas, 1):
+        print(f"{i}. {t}")
+    print()
+
+# Exemplo de uso:
+adicionar_tarefa("Estudar Python")
+adicionar_tarefa("Fazer atividade de Estrutura de Dados")
+listar_tarefas()
+remover_tarefa("Estudar Python")
+listar_tarefas()
+def bubble_sort(lista):
+    n = len(lista)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if lista[j] > lista[j+1]:
+                lista[j], lista[j+1] = lista[j+1], lista[j]
+    return lista
+
+numeros = list(map(int, input("Digite números separados por espaço: ").split()))
+print("Lista ordenada:", bubble_sort(numeros))
+def busca_linear(lista, valor):
+    for i in range(len(lista)):
+        if lista[i] == valor:
+            return True
+    return False
+
+numeros = list(map(int, input("Digite números separados por espaço: ").split()))
+procura = int(input("Digite o número a procurar: "))
+
+if busca_linear(numeros, procura):
+    print("Número encontrado!")
+else:
+    print("Número não encontrado.")
+def soma(n):
+    if n == 1:
+        return 1
+    return n + soma(n-1)
+
+n = int(input("Digite um número: "))
+print(f"Soma de 1 até {n} = {soma(n)}")
+import tkinter as tk
+
+def abrir_cadastro():
+    lbl_status.config(text="Tela: Cadastro de Clientes")
+
+def abrir_lista():
+    lbl_status.config(text="Tela: Lista de Clientes")
+
+def abrir_busca():
+    lbl_status.config(text="Tela: Busca de Clientes")
+
+janela = tk.Tk()
+janela.title("Protótipo de Sistema")
+janela.geometry("300x200")
+
+btn_cadastro = tk.Button(janela, text="Cadastro de Clientes", command=abrir_cadastro)
+btn_cadastro.pack(pady=5)
+
+btn_lista = tk.Button(janela, text="Lista de Clientes", command=abrir_lista)
+btn_lista.pack(pady=5)
+
+btn_busca = tk.Button(janela, text="Busca de Clientes", command=abrir_busca)
+btn_busca.pack(pady=5)
+
+lbl_status = tk.Label(janela, text="Selecione uma opção")
+lbl_status.pack(pady=20)
+
+janela.mainloop()
